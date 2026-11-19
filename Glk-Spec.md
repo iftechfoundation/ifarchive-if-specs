@@ -508,6 +508,8 @@ A window has a type. Currently there are four window types:
 - Graphics windows: A grid of colored pixels. Graphics windows do not support text output, but there are image commands to draw in them. Graphics windows can accept character (keystroke) input, but not line input. [[This is an optional capability; not all Glk libraries support graphics. See [*](#graphics_testing).]]
 - Blank windows: A blank window. Blank windows support neither input nor output. [[They exist mostly to be an example of a "generic" window. You are unlikely to want to use them.]]
 
+Window types 0x1600 to 0x16FF are reserved for extension projects by Dan Fabulich.
+
 As Glk is an expanding system, more window types may be added in the future. Therefore, it is important to remember that not all window types will necessarily be available under all Glk libraries.
 
 There is one other special type of window, the pair window. Pair windows are created by Glk as part of the system of window arrangement. You cannot create them yourself. See [*](#window_pair).
@@ -1077,7 +1079,7 @@ The event types are:
 - evtype_Hyperlink: The selection of a hyperlink in a window.
 - evtype_VolumeNotify: The completion of a gradual volume change in a sound channel.
 
-Note that evtype_None is zero, and the other values are positive. Negative event types (0x80000000 to 0xFFFFFFFF) are reserved for implementation-defined events.
+Note that evtype_None is zero, and the other values are positive. Negative event types (0x80000000 to 0xFFFFFFFF) are reserved for implementation-defined events. Event types 0x1600 to 0x16FF are reserved for extension projects by Dan Fabulich.
 
 You can also inquire if an event is available, without stopping to wait for one to occur.
 
