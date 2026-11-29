@@ -6,7 +6,7 @@ Language and compiler changes: releases 6.30 to 6.45 (dev)
 Maintained by IFTF: `<specs@ifarchive.org>`
 {: .AuthorHeader }
 
-(Last update: February 23, 2026)
+(Last update: November 28, 2026)
 {: .DateHeader }
 
 Copyright 2020-2026 by the Interactive Fiction Technology Foundation. This document is licenced under a [Creative Commons Attribution-ShareAlike 4.0 International License][bysa].
