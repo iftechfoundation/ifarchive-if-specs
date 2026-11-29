@@ -220,6 +220,10 @@ As of 6.36, the following internal memory settings are no longer needed and have
 
 Other settings which are new or updated since the DM4:
 
+**$COALESCE_STRINGS**
+
+If this is 1, Inform coalesces identical string literals to a single entry in static memory. See [String coalescing](#string-coalescing).
+
 **$DICT_CHAR_SIZE**
 
 The byte size of one character in the dictionary. This is only meaningful in Glulx. It can be 1 (dictionary characters are one byte) or 4 (dictionary characters are four-byte words).
