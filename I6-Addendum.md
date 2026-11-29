@@ -50,7 +50,7 @@ This is a high-level view of I6 releases and their most important features. For 
 - **6.42** (Feb 2024): Unlimited identifier length; unlimited abbreviation length; inline bytes assembly.
 - **6.43** (Aug 2025): Singular (`//s`) dict flag and `$DICT_IMPLICIT_SINGULAR`; truncation dict flag and `$DICT_TRUNCATE_FLAG`; `$GRAMMAR_META_FLAG`; `$GRAMMAR_VERSION` and grammar version 3; peephole codegen optimizations.
 - **6.44** (Sep 2025): Command-line options override in-code options; bug fixes.
-- **6.45** (###): `$ZALPHABET` and `$ZCHAR_TABLE`; `$ZCODE_HEADER_FLAGS_1`, etc; more branch optimizations.
+- **6.45** (###): `$COALESCE_STRINGS`; `$ZALPHABET` and `$ZCHAR_TABLE`; `$ZCODE_HEADER_FLAGS_1`, etc; more branch optimizations.
 
 ## Language versus library
 
@@ -441,6 +441,12 @@ The `$!ASM` trace level can be changed at any point in the code with the `Trace 
 Show backpatch markers as they are resolved. `$!BPATCH=2` will also show backpatch markers being created.
 
 (Prior to 6.40, this information was shown at higher `$!ASM` trace levels.)
+
+**$!COALESCE**
+
+Show string coalescing stats if the `$COALESCE_STRINGS` option is used. `$!COALESCE=2` will also show what strings were coalesced.
+
+(Added in 6.45.)
 
 **$!DICT**
 
