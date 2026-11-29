@@ -1035,7 +1035,7 @@ Whether this is an improvement or a bug may be debated. However, the DM4 (§27) 
 
 > (In particular, the actual text should only be written out in one place in the source code. Otherwise two or more different strings will be made, which just happen to have the same text as each other, and Inform will consider these to be different values of `list_together`.) 
 
-Be aware that with `$COALESCE_STRINGS`, this footnote becomes a lie. 
+Be aware that with `$COALESCE_STRINGS`, this parenthetical becomes a lie. 
 
 ## Dictionary words
 
