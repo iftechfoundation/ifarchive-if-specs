@@ -976,6 +976,63 @@ The old format `@01` is still supported, but only supports numbers of exactly tw
 
 The number of dynamic strings is limited, but the limit may be increased with the `$MAX_DYNAMIC_STRINGS` setting. See [Compiler settings](#memsettings).
 
+## String coalescing
+
+As of 6.45, Inform has the ability to combine identical string literals into a single entry in static memory. This is *not* the default behavior. To enable string coalescing, use the `$COALESCE_STRINGS` setting.
+
+Strings defined with the `Abbreviate` and `Lowstring` directives are not eligible for coalescing. In Z-code, object hardware names and `print`-statement strings shorter than `$ZCODE_MAX_INLINE_STRING` are also not eligible. (But if you set `$ZCODE_MAX_INLINE_STRING=0`, that last category disappears.)
+
+Be careful! The `$COALESCE_STRINGS` setting changes the meaning of `==` when applied to strings. Most obviously, this prints "Not equal" by default, but "Equal" if `$COALESCE_STRINGS` is used:
+
+	if ("foo" == "foo")
+		print "Equal.^";
+	else
+		print "Not equal.^";
+
+That looks like a trivial example, but this sort of string comparison is used by the `list_together` property in the Inform standard library. (PunyInform handles `list_together` the same way.) A case that might arise in real-world code:
+
+	Class CompChip
+		with name 'chip' 'circuit',
+		list_together "chips";
+	
+	CompChip CPU "CPU" with name 'cpu';
+	CompChip RAM "RAM" with name 'ram';
+	CompChip ROM "ROM" with name 'rom';
+	
+	Class FoodChip
+		with name 'chip' 'food',
+		list_together "chips";
+	
+	FoodChip PotatoChip "potato chip" with name 'potato';
+	FoodChip CornChip "corn chip" with name 'corn';
+
+Each class defines a `list_together` string (and shares it with its members by inheritance). By default, the two classes have *different* values of the `"chips"` string. So an inventory listing comes out like:
+
+	You are carrying:
+	  two chips:
+	    a corn chip
+	    a potato chip
+	  three chips:
+	    a ROM
+	    a RAM
+	    a CPU
+
+However, if `$COALESCE_STRINGS` is set, the classes share the same `"chips"` value, and the listing comes out:
+
+	You are carrying:
+	  five chips:
+	    a corn chip
+	    a potato chip
+	    a ROM
+	    a RAM
+	    a CPU
+
+Whether this is an improvement or a bug may be debated. However, the DM4 (§27) explicitly documents the non-coalesced behavior:
+
+> (In particular, the actual text should only be written out in one place in the source code. Otherwise two or more different strings will be made, which just happen to have the same text as each other, and Inform will consider these to be different values of `list_together`.) 
+
+Be aware that with `$COALESCE_STRINGS`, this footnote becomes a lie. 
+
 ## Dictionary words
 
 As of 6.43, a dictionary word literal may have a suffix indicating flags to set in `dict_par1`. The suffix consists of `//` followed by any number of flags:
